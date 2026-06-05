@@ -110,22 +110,7 @@ export function Intelligence({ mode }: IntelligenceProps) {
   return (
     <section className="relative px-6 md:px-12 py-32 z-10">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col mb-16 gap-8">
-          <div>
-            <span className={cn(
-              "text-5xl md:text-7xl lg:text-[6rem] max-w-3xl leading-[0.9] tracking-tight mb-8",
-              mode === 'physical' ? "font-serif text-physical-ink" : "font-sans font-medium text-white"
-            )}>
-              The market<br/>is <em className={cn("not-italic", mode === 'physical' ? "text-stone-500" : "text-digital-accent")}>broken.</em>
-            </span>
-          </div>
-          <p className={cn(
-            "text-lg md:text-xl font-sans font-light leading-relaxed mb-8 opacity-70 relative z-10 max-w-2xl",
-            mode === 'physical' ? "text-physical-ink/80" : "text-white/60"
-          )}>
-            Pricing is inconsistent. Provenance is absent. The true value of geological assets is hidden by fragmented trust and subjective grading. No standard exists. No one agrees.
-          </p>
-        </div>
+
 
         <MarketBroken mode={mode} />
 

@@ -8,6 +8,24 @@ interface HeroProps {
 export function Hero({ mode }: HeroProps) {
   return (
     <section className="relative min-h-screen flex flex-col justify-center px-6 md:px-12 pt-32 lg:pt-32 lg:pb-24 overflow-hidden perspective-[2000px]">
+      
+      {/* Background Map layer */}
+      <div className="absolute inset-0 z-0 flex justify-center items-center pointer-events-none overflow-hidden">
+        <motion.div 
+           initial={{ opacity: 0, scale: 1.05 }}
+           animate={{ opacity: mode === 'physical' ? 0.3 : 0.1, scale: 1 }}
+           transition={{ duration: 2, ease: 'easeOut' }}
+           className="relative w-full max-w-[1200px] aspect-square lg:aspect-video grayscale"
+           style={{ maskImage: 'radial-gradient(ellipse at center, black 10%, transparent 60%)', WebkitMaskImage: 'radial-gradient(ellipse at center, black 10%, transparent 60%)' }}
+        >
+          <img 
+            src="https://res.cloudinary.com/dkgqxred2/image/upload/v1780589210/openart-image_1780588779518_f9cfdecf_1780588781165_6d04e001_ofll2v.png"
+            alt="Andamooka Topography"
+            className={cn("w-full h-full object-cover mix-blend-multiply dark:mix-blend-screen opacity-80", mode === 'physical' ? "contrast-125 sepia-[.2]" : "hue-rotate-180 invert")}
+          />
+        </motion.div>
+      </div>
+
       <div className="flex flex-col items-center justify-center text-center z-10 w-full max-w-5xl mx-auto my-auto py-12">
         
         <div className="flex flex-col relative z-20 mt-4 lg:mt-0 items-center">

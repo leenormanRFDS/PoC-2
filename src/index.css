@@ -96,6 +96,10 @@
   100% { transform: translateX(50%); }
 }
 
+@keyframes shimmer {
+  100% { transform: translate(150%) skewX(-12deg); }
+}
+
 /* Data Grid Styles */
 .data-table-row {
   display: grid;

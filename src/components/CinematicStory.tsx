@@ -8,6 +8,7 @@ import { Passport } from './Passport';
 import { Vault } from './Vault';
 import { Marketplace } from './Marketplace';
 import { UrgencyAct } from './UrgencyAct';
+import { AndamookaStandard } from './AndamookaStandard';
 import { LegibilityAct } from './LegibilityAct';
 import { EmploymentAct } from './EmploymentAct';
 import { ArrowDown, ScanLine } from 'lucide-react';
@@ -78,27 +79,38 @@ export function CinematicStory({ mode, setMode }: CinematicStoryProps) {
       <section className="relative w-full" id="act-2">
         <SectionIntro 
           mode={mode}
-          title="The problem"
-          description={mode === 'physical' ? "Fragmented information, inconsistent grading and undocumented provenance.<br/>No trust. <em>Locked value.</em>" : "Value will be unlocked when information becomes consistent and grading becomes verifiable.<br/>Every stone can be trusted, understood, and valued with confidence."}
+          title="The market is <b>broken</b>"
+          description={mode === 'physical' ? "Pricing is inconsistent. Provenance is absent.<br>The true value of geological assets is hidden by fragmented trust and subjective grading.<br>No standard exists. No one agrees.<br/>No trust. <em>Locked value.</em>" : "Value unlocked. Information consistent and grading verifiable.<br/>Every stone can be trusted, understood, and valued with confidence."}
         />
+        
         <Intelligence mode={mode} />
       </section>
 
       {/* Act III: Urgency */}
-      <section className="relative w-full border-t border-current/10 mt-16" id="act-3">
+      <section className="relative w-full mt-16" id="act-3">
          <SectionIntro 
           mode={mode}
-          title={mode === 'physical' ? "The environment<br/>is changing." : "The infrastructure<br/>is ready."}
+          title={mode === 'physical' ? "A change<br/>is coming." : "The infrastructure<br/>is ready."}
           description={mode === 'physical' ? "Whether we act or not. Three forces are converging that make the next two years the most consequential in Andamooka's modern history." : "For the first time, every stone can carry proof of where it came from. Matrix opal will change from a speculative purchase into a verifiable asset.."}
         />
         <UrgencyAct mode={mode} />
       </section>
 
-      {/* Act V: Technology (AosaOriginTerminal) - Available in BOTH modes, but triggers mode change */}
-      <section className="relative w-full border-t border-current/10 mt-16" id="act-5">
+      {/* Act IV: The Standard */}
+      <section className="relative w-full mt-16" id="act-4-standard">
         <SectionIntro 
           mode={mode}
-          title="The unforgeable<br/>fingerprint."
+          title="Introducing the<br/>Andamooka Standard™"
+          description="For 100 million years, Matrix Opal has carried the geological story of Andamooka.<br/><br/>We have the opportunity to define how that story is measured and valued.<br><br/><b>Not governments. Not corporations.</b> But by the people who mine it, cut it and build their lives around it.<br/><br/><b>The Andamooka Standard is more than a grading system.</b><br/><br/>It is a declaration that the community will set the value of its own natural resource."
+        />
+        <AndamookaStandard mode={mode} />
+      </section>
+
+      {/* Act V: Technology (AosaOriginTerminal) - Available in BOTH modes, but triggers mode change */}
+      <section className="relative w-full mt-16" id="act-5">
+        <SectionIntro 
+          mode={mode}
+          title="The digital<br/>fingerprint."
           description="Replacing subjective human assessment with edge-computed neural networks and spectral rarity scores. Absolute certainty at scale."
         />
         <AosaOriginTerminal mode={mode} onMint={handleMintPress} />
@@ -112,7 +124,7 @@ export function CinematicStory({ mode, setMode }: CinematicStoryProps) {
           </section>
 
           {/* Act IV: Legibility (Bridging to Digital) - Digital Only */}
-          <section className="relative w-full border-t border-current/10 mt-16" id="act-4">
+          <section className="relative w-full mt-16" id="act-4">
              <SectionIntro 
               mode={mode}
               title="This is a<br/>proven pattern."
@@ -122,7 +134,7 @@ export function CinematicStory({ mode, setMode }: CinematicStoryProps) {
           </section>
 
           {/* Act VI: Employment & Infrastructure */}
-          <section className="relative w-full border-t border-current/10 mt-16" id="act-8">
+          <section className="relative w-full mt-16" id="act-8">
             <SectionIntro 
               mode={mode}
               title="Turning trust into value."
@@ -138,7 +150,7 @@ export function CinematicStory({ mode, setMode }: CinematicStoryProps) {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 1.5 }}
             className={cn(
-              "w-full min-h-screen flex flex-col items-center justify-center text-center px-6 border-t border-current/10 relative overflow-hidden mt-16",
+              "w-full min-h-screen flex flex-col items-center justify-center text-center px-6 relative overflow-hidden mt-16",
               "bg-[#030508] text-white"
             )}
           >
